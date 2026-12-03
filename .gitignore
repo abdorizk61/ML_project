@@ -3,3 +3,10 @@ __pycache__/
 *.pkl
 *.joblib
 .ipynb_checkpoints/
+data/archive (1)/
+
+# Python cache
+__pycache__/
+*.pyc
+
+.ipynb_checkpoints/
