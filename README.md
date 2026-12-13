@@ -4,7 +4,7 @@ This repository hosts a multi-modal Machine Learning project covering numerical 
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 ML_Project_Team/
@@ -37,7 +37,7 @@ ML_Project_Team/
 
 ---
 
-## 📊 Datasets & Sources
+## Datasets & Sources
 
 | Part | Task Type | Target / Objective | Dataset Source |
 | :--- | :--- | :--- | :--- |
@@ -47,7 +47,7 @@ ML_Project_Team/
 
 ---
 
-## 🚀 Quickstart: Local Setup & Run
+## Quickstart: Local Setup & Run
 
 Follow these steps to set up a local Python environment and run the notebooks and Streamlit dashboard.
 
@@ -112,7 +112,7 @@ http://localhost:8501
 
 ---
 
-## 🛠️ Team Collaboration & Git Best Practices
+## Team Collaboration & Git Best Practices
 
 * **Feature Branches & Separate Notebooks:** Each member must work in their assigned notebooks and create meaningful commits to demonstrate individual contributions.
 * **Avoid Modifying the Same Notebook Concurrently:** To prevent merge conflicts, keep changes compartmentalized within your designated notebook.
