@@ -1,0 +1,9 @@
+{
+  "model": "NumPy gradient descent on log1p(target)",
+  "train_rows": 2861,
+  "test_rows": 716,
+  "iterations": 20000,
+  "MAE": 144278.6727158441,
+  "RMSE": 304840.4821265889,
+  "R2": 0.7115240683849442
+}

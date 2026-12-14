@@ -1,0 +1,14 @@
+{
+  "C": 0.1,
+  "vocabulary_size": 5000,
+  "vectorizer_artifact": "tfidf_vectorizer.joblib",
+  "class_order": [
+    "business",
+    "entertainment",
+    "politics",
+    "sport",
+    "tech"
+  ],
+  "tuning_metric": "validation macro-F1",
+  "tuning_test_usage": false
+}

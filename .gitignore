@@ -1,12 +1,25 @@
+# Virtual environments
 venv/
-__pycache__/
-*.pkl
-*.joblib
-.ipynb_checkpoints/
-data/archive (1)/
+.venv/
 
 # Python cache
 __pycache__/
 *.pyc
+*.pyo
 
+# Jupyter
 .ipynb_checkpoints/
+
+# Raw image dataset (large)
+data/archive (1)/
+
+# Redundant duplicate of models/flowers_pca_splits.npz
+data/processed/flowers_pca_splits.npz
+
+# Temporary, backup, and OS/FUSE artifacts
+*.pkl
+*.tmp
+*.bak
+*.log
+*.pre_audit_backup.json
+.fuse_hidden*

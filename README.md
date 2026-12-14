@@ -8,7 +8,7 @@ This repository hosts a multi-modal Machine Learning project covering numerical 
 
 ```text
 ML_Project_Team/
-│
+├── app.py                                # Unified Streamlit web interface & inference
 ├── part_a_numerical/                     # Part A: Numerical Regression (Car Price)
 │   ├── 01_eda_and_preprocessing.ipynb
 │   ├── 02_linear_regression.ipynb
@@ -19,7 +19,7 @@ ML_Project_Team/
 ├── part_b_images/                        # Part B: Image Classification (Flowers)
 │   ├── 01_image_preprocessing_logistic.ipynb
 │   ├── 02_knn_and_kmeans.ipynb
-│   └── 03_ensemble_and_comparison.ipynb
+│   └── 03_model_comparison.ipynb
 │
 ├── part_c_text/                          # Part C: Text Classification (BBC News / Arabic)
 │   ├── 01_text_preprocessing_logistic.ipynb
@@ -27,10 +27,9 @@ ML_Project_Team/
 │   ├── 03_comparison_and_evaluation.ipynb
 │   └── 04_from_scratch_numpy.ipynb
 │
-├── gui/                                  # Part D: Deployment GUI
-│   └── app.py                            # Streamlit web interface
-│
-├── models/                               # Exported serialized models (.pkl / .joblib)
+├── models/                               # Exported serialized models (.joblib / .npz / .json)
+├── data/                                 # Datasets and processed splits
+├── docs/                                 # Final report and figures
 ├── requirements.txt                      # Python dependencies list
 └── README.md                             # Setup guide and instructions
 ```
@@ -103,7 +102,7 @@ jupyter lab
 #### 5. Run the Streamlit GUI
 Once models are trained and saved into `models/`, launch the interactive dashboard:
 ```bash
-streamlit run gui/app.py
+streamlit run app.py
 ```
 Open your browser and visit:
 ```text

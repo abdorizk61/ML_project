@@ -1,0 +1,144 @@
+{
+  "same_training_and_test_split": true,
+  "n_train": 2861,
+  "n_test": 716,
+  "scikit_learn_linear_regression": {
+    "MAE": 144221.0203786224,
+    "RMSE": 304581.5516128049,
+    "R2": 0.7120139212924557
+  },
+  "numpy_original_20000_iteration_artifact": {
+    "MAE": 144278.6727158441,
+    "RMSE": 304840.4821265889,
+    "R2": 0.7115240683849442,
+    "iterations": 20000,
+    "converged": null
+  },
+  "numpy_gradient_converged_v2": {
+    "model": "NumPy gradient descent Linear Regression (relative-gradient stopping)",
+    "n_train": 2861,
+    "n_test": 716,
+    "max_iter": 100000,
+    "iterations": 25222,
+    "tol_relative_gradient": 1e-06,
+    "converged": true,
+    "initial_gradient_norm": 24.15070138080169,
+    "final_gradient_norm": 2.41500751804505e-05,
+    "final_objective_half_mse_log_target": 0.07204907580955623,
+    "MAE": 144283.43855801484,
+    "RMSE": 304843.92767691513,
+    "R2": 0.7115175471778483,
+    "preprocessor": "models/numerical_preprocessor.joblib (same persisted 43-feature train-fitted preprocessing)",
+    "model_artifact": "models/numpy_linear_regression_converged_model.joblib",
+    "model_sha256": "8123dce2c763467ff281d33bd5584eb32a8d226e1ae1739e050d474422ce1e81",
+    "target": "log1p(selling_price), inverse transformed by expm1 before metrics"
+  },
+  "mean_absolute_prediction_difference_v2_vs_sklearn": 1130.6908520144477,
+  "max_absolute_prediction_difference_v2_vs_sklearn": 319802.2271112178,
+  "mean_absolute_prediction_difference_original_vs_v2": 33.46125937566526,
+  "internal_train_validation_diagnostic": {
+    "partition": "80/20 random_state=42 from the 2,861 training rows only",
+    "fit_rows": 2288,
+    "validation_rows": 573,
+    "initial_gradient_norm": 24.172655313436866,
+    "gradient_threshold": 2.4172655313436865e-05,
+    "learning_rate": 0.2728870637140384,
+    "design_matrix_rank": 39,
+    "design_columns": 44,
+    "smallest_eigenvalue": -4.635971783248963e-16,
+    "smallest_eigenvalue_above_1e-12": 0.0004296413862304938,
+    "largest_eigenvalue": 3.664519623575531,
+    "positive_spectrum_condition_number": 8529.251932004501,
+    "max_iter": 100000,
+    "converged": true,
+    "iterations": 25222,
+    "curve": [
+      {
+        "iteration": 0,
+        "train_half_mse": 81.3073364354619,
+        "validation_half_mse": 81.51472124787686,
+        "gradient_norm": 24.172655313436866,
+        "relative_gradient_norm": 1.0
+      },
+      {
+        "iteration": 1,
+        "train_half_mse": 1.4750945255008707,
+        "validation_half_mse": 1.6974325167290516,
+        "gradient_norm": 0.8135333192428827,
+        "relative_gradient_norm": 0.033655107752711945
+      },
+      {
+        "iteration": 10,
+        "train_half_mse": 0.6574586273384435,
+        "validation_half_mse": 0.766122640712979,
+        "gradient_norm": 0.4032374638525194,
+        "relative_gradient_norm": 0.01668155436893073
+      },
+      {
+        "iteration": 100,
+        "train_half_mse": 0.12249959417031127,
+        "validation_half_mse": 0.12996637834645697,
+        "gradient_norm": 0.038842788002620504,
+        "relative_gradient_norm": 0.001606889582421214
+      },
+      {
+        "iteration": 500,
+        "train_half_mse": 0.0794372314588611,
+        "validation_half_mse": 0.09609050220238033,
+        "gradient_norm": 0.009867796934967697,
+        "relative_gradient_norm": 0.0004082214720317664
+      },
+      {
+        "iteration": 1000,
+        "train_half_mse": 0.07325482341458721,
+        "validation_half_mse": 0.0901110744372063,
+        "gradient_norm": 0.004485454648288882,
+        "relative_gradient_norm": 0.00018555903727281254
+      },
+      {
+        "iteration": 5000,
+        "train_half_mse": 0.06990619936346852,
+        "validation_half_mse": 0.08419081782592303,
+        "gradient_norm": 0.0004836429506628107,
+        "relative_gradient_norm": 2.0007853683909018e-05
+      },
+      {
+        "iteration": 10000,
+        "train_half_mse": 0.0697979383033538,
+        "validation_half_mse": 0.08314557743214288,
+        "gradient_norm": 0.000152968924659118,
+        "relative_gradient_norm": 6.328180445037294e-06
+      },
+      {
+        "iteration": 20000,
+        "train_half_mse": 0.06977717851239158,
+        "validation_half_mse": 0.08279824884655543,
+        "gradient_norm": 3.897300353370191e-05,
+        "relative_gradient_norm": 1.612276476388507e-06
+      },
+      {
+        "iteration": 23788,
+        "train_half_mse": 0.06977616833180623,
+        "validation_half_mse": 0.0827708695115212,
+        "gradient_norm": 2.417085036783861e-05,
+        "relative_gradient_norm": 9.999253310993411e-07
+      }
+    ]
+  },
+  "full_training_diagnostic": {
+    "rows": 2861,
+    "design_columns": 44,
+    "design_rank": 39,
+    "learning_rate": 0.27342057294531275,
+    "smallest_eigenvalue": -3.5565524239972e-16,
+    "smallest_eigenvalue_above_1e-12": 0.0003450984544186618,
+    "largest_eigenvalue": 3.6573692653332692,
+    "positive_spectrum_condition_number": 10598.04591560492,
+    "initial_gradient_norm": 24.15070138080169,
+    "gradient_threshold": 2.4150701380801688e-05,
+    "final_gradient_norm": 2.41500751804505e-05,
+    "converged": true,
+    "iterations": 25222,
+    "training_half_mse": 0.07204907580955623
+  }
+}

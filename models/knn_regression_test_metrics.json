@@ -1,6 +1,30 @@
 {
-  "model": "KNN tuned (k=5, uniform, euclidean)",
-  "MAE": 163327.34497206705,
-  "RMSE": 386197.13311374676,
-  "R2": 0.5369985021961501
+  "model": "KNN Regression (saved final artifact)",
+  "MAE": 163156.9541899441,
+  "RMSE": 386134.4342745668,
+  "R2": 0.5371488259427013,
+  "evaluation_provenance": {
+    "n_train": 2861,
+    "n_test": 716,
+    "split": "train_test_split(test_size=0.2, random_state=42) after exact-row deduplication",
+    "validation": "No held-out validation split; 5-fold shuffled CV on train only (random_state=42) was used for tuning.",
+    "feature_preprocessor": "models/numerical_preprocessor.joblib (separately saved; fitted on training rows only)",
+    "model_artifact": "models/knn_regression_model.joblib",
+    "parameters": {
+      "n_neighbors": 5,
+      "weights": "uniform",
+      "metric": "euclidean"
+    },
+    "prediction_target": "raw selling_price; no target transformation",
+    "model_sha256": "8db54998e0540c728ca2a21725240874772a7a2bc693d9bc395505db66621385",
+    "preprocessor_sha256": "43a76512b743b070e099193481aaba2ff679bf709bd65f8774301e4a2d864041",
+    "test_features_sha256": "81f7a5bbdac2657f0918524ec9d71361aa91db77d447724ca517dc653505a865",
+    "test_targets_sha256": "31d9b1d54ea570e9edaa0174b4f8e3b1a9c3e910e42ab23a12c3a8ebc9e86681",
+    "predictions_sha256": "bd92bb85fd5d5952083ae085ab5dbb82afdf43cc20bc85039d49f901ff46cce4",
+    "previous_json_backup": "models/knn_regression_test_metrics.pre_audit_backup.json",
+    "raw_dataset_sha256": "454fe4ea4f6d2af973493287abf0631006a32bd4f462103e4dfcffa75d721edf",
+    "persisted_split_sha256": "b85ea64f2c68d6ea6ec8bc17546a1fd40fc91553f6c3f6b278a85ad7a841fe1a",
+    "train_features_sha256": "714f270815bf309dd6b24d671ff86f6250721b10c23cf5d418b58b8d73116941",
+    "train_targets_sha256": "7e3506c5bb154727574d0b98c15059aaed53b215f760c71e7eccc28dc0e7fd9e"
+  }
 }
