@@ -3,218 +3,317 @@
   "target": "selling_price",
   "deduplicated_rows": 3577,
   "split_seed": 42,
-  "split_proportions": {
-    "train": 0.6396421582331563,
-    "validation": 0.16019010343863574,
-    "test": 0.200167738328208
+  "split_counts": {
+    "train": 2288,
+    "validation": 573,
+    "test": 716
   },
-  "validation_baselines": [
-    {
-      "Model": "KNN",
-      "MAE": 159373.08517574525,
-      "RMSE": 408001.5095724619,
-      "R2": 0.45744762301989983,
-      "Fit seconds": 0.009207563000018126
-    },
-    {
-      "Model": "Random Forest",
-      "MAE": 162976.15374030083,
-      "RMSE": 415783.50311371253,
-      "R2": 0.43655356082582797,
-      "Fit seconds": 0.22915259799992782
-    },
-    {
-      "Model": "Gradient Boosting",
-      "MAE": 163885.8409222983,
-      "RMSE": 390782.55049329106,
-      "R2": 0.5022761444010135,
-      "Fit seconds": 0.1300860229985119
-    },
-    {
-      "Model": "Decision Tree",
-      "MAE": 171201.3544536073,
-      "RMSE": 421197.76209301886,
-      "R2": 0.42178381937071163,
-      "Fit seconds": 0.017412854000212974
-    },
-    {
-      "Model": "Linear Regression",
-      "MAE": 175486.30168514283,
-      "RMSE": 378408.14482910896,
-      "R2": 0.5332986235879639,
-      "Fit seconds": 0.015272582999386941
-    }
-  ],
-  "validation_tuning": [
-    {
-      "Model": "KNN k=9, uniform",
-      "MAE": 156856.44425053327,
-      "RMSE": 408054.67933292344,
-      "R2": 0.4573062056040076
-    },
-    {
-      "Model": "KNN k=9, distance",
-      "MAE": 159373.08517574525,
-      "RMSE": 408001.5095724619,
-      "R2": 0.45744762301989983
-    },
-    {
-      "Model": "Random Forest n=160, depth=12",
-      "MAE": 159707.79002337513,
-      "RMSE": 414368.447190833,
-      "R2": 0.44038224309137264
-    },
-    {
-      "Model": "KNN k=15, uniform",
-      "MAE": 160881.84863292612,
-      "RMSE": 413692.22841703385,
-      "R2": 0.44220726261622745
-    },
-    {
-      "Model": "KNN k=15, distance",
-      "MAE": 161187.63206299095,
-      "RMSE": 411560.90364087315,
-      "R2": 0.44793990625616764
-    },
-    {
-      "Model": "Random Forest n=100, depth=8",
-      "MAE": 162406.5994561702,
-      "RMSE": 418864.6226515543,
-      "R2": 0.42817189964424585
-    },
-    {
-      "Model": "KNN k=5, distance",
-      "MAE": 162984.4725980319,
-      "RMSE": 412010.32385056914,
-      "R2": 0.4467335602402771
-    },
-    {
-      "Model": "KNN k=5, uniform",
-      "MAE": 163140.83385689356,
-      "RMSE": 416876.6218938827,
-      "R2": 0.4335870000257819
-    },
-    {
-      "Model": "Gradient Boosting n=160, lr=0.05",
-      "MAE": 164063.70502399717,
-      "RMSE": 386016.5763310587,
-      "R2": 0.5143425673193924
-    },
-    {
-      "Model": "Gradient Boosting n=100, lr=0.05",
-      "MAE": 170275.78758427867,
-      "RMSE": 404270.6192892638,
-      "R2": 0.4673247846353986
-    }
-  ],
-  "validation_all_candidates": [
-    {
-      "Model": "KNN k=9, uniform",
-      "MAE": 156856.44425053327,
-      "RMSE": 408054.67933292344,
-      "R2": 0.4573062056040076
-    },
-    {
-      "Model": "KNN",
-      "MAE": 159373.08517574525,
-      "RMSE": 408001.5095724619,
-      "R2": 0.45744762301989983
-    },
-    {
-      "Model": "KNN k=9, distance",
-      "MAE": 159373.08517574525,
-      "RMSE": 408001.5095724619,
-      "R2": 0.45744762301989983
-    },
-    {
-      "Model": "Random Forest n=160, depth=12",
-      "MAE": 159707.79002337513,
-      "RMSE": 414368.447190833,
-      "R2": 0.44038224309137264
-    },
-    {
-      "Model": "KNN k=15, uniform",
-      "MAE": 160881.84863292612,
-      "RMSE": 413692.22841703385,
-      "R2": 0.44220726261622745
-    },
-    {
-      "Model": "KNN k=15, distance",
-      "MAE": 161187.63206299095,
-      "RMSE": 411560.90364087315,
-      "R2": 0.44793990625616764
-    },
-    {
-      "Model": "Random Forest n=100, depth=8",
-      "MAE": 162406.5994561702,
-      "RMSE": 418864.6226515543,
-      "R2": 0.42817189964424585
-    },
-    {
-      "Model": "Random Forest",
-      "MAE": 162976.15374030083,
-      "RMSE": 415783.50311371253,
-      "R2": 0.43655356082582797
-    },
-    {
-      "Model": "KNN k=5, distance",
-      "MAE": 162984.4725980319,
-      "RMSE": 412010.32385056914,
-      "R2": 0.4467335602402771
-    },
-    {
-      "Model": "KNN k=5, uniform",
-      "MAE": 163140.83385689356,
-      "RMSE": 416876.6218938827,
-      "R2": 0.4335870000257819
-    },
-    {
-      "Model": "Gradient Boosting",
-      "MAE": 163885.8409222983,
-      "RMSE": 390782.55049329106,
-      "R2": 0.5022761444010135
-    },
-    {
-      "Model": "Gradient Boosting n=160, lr=0.05",
-      "MAE": 164063.70502399717,
-      "RMSE": 386016.5763310587,
-      "R2": 0.5143425673193924
-    },
-    {
-      "Model": "Gradient Boosting n=100, lr=0.05",
-      "MAE": 170275.78758427867,
-      "RMSE": 404270.6192892638,
-      "R2": 0.4673247846353986
-    },
-    {
-      "Model": "Decision Tree",
-      "MAE": 171201.3544536073,
-      "RMSE": 421197.76209301886,
-      "R2": 0.42178381937071163
-    },
-    {
-      "Model": "Linear Regression",
-      "MAE": 175486.30168514283,
-      "RMSE": 378408.14482910896,
-      "R2": 0.5332986235879639
-    }
-  ],
-  "selected_model": "KNN k=9, uniform",
+  "selected_model": "Linear Regression (log1p target)",
+  "selection_criterion": "Lowest Validation MAE",
   "selected_validation_metrics": {
-    "Model": "KNN k=9, uniform",
-    "MAE": 156856.44425053327,
-    "RMSE": 408054.67933292344,
-    "R2": 0.4573062056040076
+    "MAE": 142419.44560991283,
+    "RMSE": 365317.3017512021,
+    "R2": 0.5650306924941474
   },
   "test_metrics_selected_once": {
-    "MAE": 159710.7096523898,
-    "RMSE": 377906.58510961867,
-    "R2": 0.556663769600484
+    "MAE": 144221.0203786224,
+    "RMSE": 304581.5516128049,
+    "R2": 0.7120139212924558
   },
   "test_metrics_linear_baseline": {
     "MAE": 179641.76808169243,
     "RMSE": 384722.6984056312,
     "R2": 0.540527074884741
+  },
+  "validation_all_candidates": [
+    {
+      "Model": "Linear Regression (log1p target)",
+      "Category": "Baseline",
+      "MAE": 142419.44560991283,
+      "RMSE": 365317.3017512021,
+      "R2": 0.5650306924941474,
+      "Fit_Seconds": 0.030576324999856297
+    },
+    {
+      "Model": "NumPy GD Linear Regression (log1p target)",
+      "Category": "Baseline",
+      "MAE": 142465.47439441542,
+      "RMSE": 365413.5455702143,
+      "R2": 0.5648014746521208,
+      "Fit_Seconds": 1.4592956249998679
+    },
+    {
+      "Model": "Ridge (log1p, alpha=0.1)",
+      "Category": "Tuned",
+      "MAE": 142731.20447318078,
+      "RMSE": 366167.219836959,
+      "R2": 0.5630044083677015,
+      "Fit_Seconds": 0.009561101000144845
+    },
+    {
+      "Model": "Ridge (log1p, alpha=1.0)",
+      "Category": "Tuned",
+      "MAE": 144509.2234039768,
+      "RMSE": 372286.3644937754,
+      "R2": 0.5482768058841845,
+      "Fit_Seconds": 0.011084271000072476
+    },
+    {
+      "Model": "Voting Regressor (Ridge+KNN+RF)",
+      "Category": "Ensemble",
+      "MAE": 151907.30102944595,
+      "RMSE": 386228.2867227216,
+      "R2": 0.5138097046031015,
+      "Fit_Seconds": 0.1425059399998645
+    },
+    {
+      "Model": "Ridge (log1p, alpha=10.0)",
+      "Category": "Tuned",
+      "MAE": 152619.31584728582,
+      "RMSE": 398824.45543024974,
+      "R2": 0.48158006610677895,
+      "Fit_Seconds": 0.011070844000641955
+    },
+    {
+      "Model": "Stacking Regressor (Ridge+KNN+RF -> Ridge)",
+      "Category": "Ensemble",
+      "MAE": 156492.65815270954,
+      "RMSE": 380597.8802393386,
+      "R2": 0.5278816714867026,
+      "Fit_Seconds": 2.101940483999897
+    },
+    {
+      "Model": "KNN (k=9, uniform)",
+      "Category": "Tuned",
+      "MAE": 156856.44425053327,
+      "RMSE": 408054.67933292344,
+      "R2": 0.4573062056040076,
+      "Fit_Seconds": 0.007753685999887239
+    },
+    {
+      "Model": "KNN Regressor (baseline k=9, distance)",
+      "Category": "Baseline",
+      "MAE": 159373.08517574525,
+      "RMSE": 408001.5095724619,
+      "R2": 0.45744762301989983,
+      "Fit_Seconds": 0.009835813999416132
+    },
+    {
+      "Model": "KNN (k=9, distance)",
+      "Category": "Tuned",
+      "MAE": 159373.08517574525,
+      "RMSE": 408001.5095724619,
+      "R2": 0.45744762301989983,
+      "Fit_Seconds": 0.007582584999909159
+    },
+    {
+      "Model": "Random Forest (n=160, depth=12)",
+      "Category": "Tuned",
+      "MAE": 159707.79002337513,
+      "RMSE": 414368.447190833,
+      "R2": 0.44038224309137264,
+      "Fit_Seconds": 0.16579742900012207
+    },
+    {
+      "Model": "KNN (k=15, uniform)",
+      "Category": "Tuned",
+      "MAE": 160881.84863292612,
+      "RMSE": 413692.22841703385,
+      "R2": 0.44220726261622745,
+      "Fit_Seconds": 0.008753971999794885
+    },
+    {
+      "Model": "KNN (k=15, distance)",
+      "Category": "Tuned",
+      "MAE": 161187.63206299095,
+      "RMSE": 411560.90364087315,
+      "R2": 0.44793990625616764,
+      "Fit_Seconds": 0.00774741700024606
+    },
+    {
+      "Model": "Random Forest (n=100, depth=8)",
+      "Category": "Tuned",
+      "MAE": 162406.5994561702,
+      "RMSE": 418864.6226515543,
+      "R2": 0.42817189964424585,
+      "Fit_Seconds": 0.11256339900046441
+    },
+    {
+      "Model": "Random Forest Regressor",
+      "Category": "Baseline",
+      "MAE": 162976.15374030088,
+      "RMSE": 415783.50311371253,
+      "R2": 0.43655356082582797,
+      "Fit_Seconds": 0.12165457799983415
+    },
+    {
+      "Model": "KNN (k=5, distance)",
+      "Category": "Tuned",
+      "MAE": 162984.4725980319,
+      "RMSE": 412010.32385056914,
+      "R2": 0.4467335602402771,
+      "Fit_Seconds": 0.01064918799966108
+    },
+    {
+      "Model": "KNN (k=5, uniform)",
+      "Category": "Tuned",
+      "MAE": 163140.83385689356,
+      "RMSE": 416876.6218938827,
+      "R2": 0.4335870000257819,
+      "Fit_Seconds": 0.009446599000511924
+    },
+    {
+      "Model": "Gradient Boosting Regressor",
+      "Category": "Baseline",
+      "MAE": 163885.8409222983,
+      "RMSE": 390782.55049329106,
+      "R2": 0.5022761444010135,
+      "Fit_Seconds": 0.12458416000026773
+    },
+    {
+      "Model": "Gradient Boosting (n=160, lr=0.05)",
+      "Category": "Tuned",
+      "MAE": 164063.70502399717,
+      "RMSE": 386016.5763310587,
+      "R2": 0.5143425673193924,
+      "Fit_Seconds": 0.1866664450008102
+    },
+    {
+      "Model": "Gradient Boosting (n=100, lr=0.05)",
+      "Category": "Tuned",
+      "MAE": 170275.78758427867,
+      "RMSE": 404270.6192892638,
+      "R2": 0.4673247846353986,
+      "Fit_Seconds": 0.12771787800011225
+    },
+    {
+      "Model": "Decision Tree Regressor",
+      "Category": "Baseline",
+      "MAE": 171201.3544536073,
+      "RMSE": 421197.76209301886,
+      "R2": 0.42178381937071163,
+      "Fit_Seconds": 0.029890261000218743
+    },
+    {
+      "Model": "Linear Regression (raw target)",
+      "Category": "Baseline",
+      "MAE": 175486.30168514283,
+      "RMSE": 378408.144829109,
+      "R2": 0.5332986235879638,
+      "Fit_Seconds": 0.01533985800051596
+    }
+  ],
+  "test_all_candidates": [
+    {
+      "Model": "Linear Regression (log1p target)",
+      "Selected_By_Validation": true,
+      "MAE": 144221.0203786224,
+      "RMSE": 304581.5516128049,
+      "R2": 0.7120139212924558,
+      "Fit_Seconds": 0.018024011999841605
+    },
+    {
+      "Model": "NumPy GD Linear Regression (log1p target)",
+      "Selected_By_Validation": false,
+      "MAE": 144280.8628309978,
+      "RMSE": 304842.56941053475,
+      "R2": 0.711520117904102,
+      "Fit_Seconds": 1.121758346000206
+    },
+    {
+      "Model": "Ridge (log1p, alpha=1.0)",
+      "Selected_By_Validation": false,
+      "MAE": 144772.7667683845,
+      "RMSE": 310800.2650946943,
+      "R2": 0.7001341108144971,
+      "Fit_Seconds": 0.0847253769998133
+    },
+    {
+      "Model": "Voting Regressor (Ridge+KNN+RF)",
+      "Selected_By_Validation": false,
+      "MAE": 151964.31677631175,
+      "RMSE": 356464.5239753454,
+      "R2": 0.60554548270582,
+      "Fit_Seconds": 0.15126816900010454
+    },
+    {
+      "Model": "Random Forest (n=160, depth=12)",
+      "Selected_By_Validation": false,
+      "MAE": 155025.8634319947,
+      "RMSE": 357940.93669986364,
+      "R2": 0.6022711949058217,
+      "Fit_Seconds": 0.19327267100015888
+    },
+    {
+      "Model": "Stacking Regressor (Ridge+KNN+RF -> Ridge)",
+      "Selected_By_Validation": false,
+      "MAE": 157218.83475910072,
+      "RMSE": 354463.64108186687,
+      "R2": 0.6099613061034642,
+      "Fit_Seconds": 2.0468643039994276
+    },
+    {
+      "Model": "KNN (k=9, uniform)",
+      "Selected_By_Validation": false,
+      "MAE": 159710.7096523898,
+      "RMSE": 377906.58510961867,
+      "R2": 0.556663769600484,
+      "Fit_Seconds": 0.011615440000241506
+    },
+    {
+      "Model": "KNN (k=5, distance)",
+      "Selected_By_Validation": false,
+      "MAE": 165641.67835712043,
+      "RMSE": 385284.0996314542,
+      "R2": 0.5391851375961192,
+      "Fit_Seconds": 0.013423426000372274
+    },
+    {
+      "Model": "Gradient Boosting (n=160, lr=0.05)",
+      "Selected_By_Validation": false,
+      "MAE": 166432.3060151033,
+      "RMSE": 368089.71592883917,
+      "R2": 0.5793976715525072,
+      "Fit_Seconds": 0.25884281100024964
+    },
+    {
+      "Model": "Decision Tree Regressor",
+      "Selected_By_Validation": false,
+      "MAE": 177614.6655686641,
+      "RMSE": 428699.824676395,
+      "R2": 0.4294799432867811,
+      "Fit_Seconds": 0.02618084200003068
+    },
+    {
+      "Model": "Linear Regression (raw target)",
+      "Selected_By_Validation": false,
+      "MAE": 179641.76808169243,
+      "RMSE": 384722.6984056312,
+      "R2": 0.540527074884741,
+      "Fit_Seconds": 0.011517480999827967
+    }
+  ],
+  "ensemble_analysis": {
+    "voting_validation": {
+      "MAE": 151907.30102944595,
+      "RMSE": 386228.2867227216,
+      "R2": 0.5138097046031015
+    },
+    "stacking_validation": {
+      "MAE": 156492.65815270954,
+      "RMSE": 380597.8802393386,
+      "R2": 0.5278816714867026
+    },
+    "voting_test": {
+      "MAE": 151964.31677631175,
+      "RMSE": 356464.5239753454,
+      "R2": 0.60554548270582
+    },
+    "stacking_test": {
+      "MAE": 157218.83475910072,
+      "RMSE": 354463.64108186687,
+      "R2": 0.6099613061034642
+    }
   },
   "saved_pipeline": "models/car_price_best_pipeline.joblib"
 }

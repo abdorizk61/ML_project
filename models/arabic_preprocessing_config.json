@@ -1,0 +1,17 @@
+{
+  "language": "Arabic",
+  "dataset": "data/sanad-news-data.csv",
+  "steps": [
+    "Remove URLs (http\\S+|www\\S+)",
+    "Remove Arabic diacritics ([\\u064B-\\u0652])",
+    "Remove tatweel (ـ)",
+    "Normalize Alef variants ([أإآ] -> ا)",
+    "Normalize Alif Maqsura (ى -> ي)",
+    "Normalize Taa Marbuta (ة -> ه)",
+    "Keep Arabic letters only ([^\\u0621-\\u064A\\s] -> space)",
+    "Remove normalized NLTK Arabic stopwords and tokens with len <= 2",
+    "Apply NLTK ISRIStemmer"
+  ],
+  "vectorizer": "TfidfVectorizer(max_features=5000)",
+  "fitted_on": "sanad_train.csv (14,700 rows)"
+}

@@ -71,6 +71,9 @@ CLUSTERING_MODEL = "K-Means Clustering"
 def load_part_a():
     available = {}
     artifact_names = {
+        # The current validation-selected model is a self-contained Pipeline:
+        # it owns the fitted preprocessor as well as the KNN estimator.
+        "Best Validation Pipeline": "car_price_best_pipeline.joblib",
         "Linear Regression": "linear_regression_model.joblib",
         "KNN Regression": "knn_regression_model.joblib",
         "Stacking Ensemble": "numerical_ensemble_model.joblib",
@@ -93,7 +96,7 @@ def car_prediction(model_name, brand, age, km, fuel, seller, transmission, owner
         "km_driven": int(km), "fuel": fuel, "seller_type": seller,
         "transmission": transmission, "owner": owner, "brand": brand,
     }])
-    if model_name == "Stacking Ensemble":
+    if model_name in {"Best Validation Pipeline", "Stacking Ensemble"}:
         values = model.predict(row)
     elif model_name == "NumPy Linear Regression" and isinstance(model, dict):
         transformed = preprocessor.transform(row)
@@ -264,6 +267,10 @@ def load_part_b_artifacts(models_dir: Path | None = None) -> PartBArtifacts:
     scaler = _safe_load("image_scaler.joblib")
     pca = _safe_load("image_pca.joblib")
     lr_model = _safe_load("image_lr_sklearn.joblib")
+    # LogisticRegression artifacts saved with scikit-learn 1.8 may not carry
+    # the legacy ``multi_class`` field expected by 1.7's predict_proba method.
+    if lr_model is not None and not hasattr(lr_model, "multi_class"):
+        lr_model.multi_class = "auto"
     knn_model = _safe_load("image_knn_model.joblib")
     kmeans_model = _safe_load("image_kmeans_model.joblib")
     kmeans_mapping = _safe_load("image_kmeans_mapping.joblib")
@@ -398,7 +405,10 @@ def load_text(language, model_name):
         }
         vectorizer_name = "tfidf_vectorizer.joblib"
     else:
-        model_files = {"Logistic Regression": "arabic_logistic_model.joblib"}
+        model_files = {
+            "Logistic Regression": "arabic_logistic_model.joblib",
+            "Linear SVM": "arabic_svm_model.joblib",
+        }
         vectorizer_name = "arabic_tfidf_vectorizer.joblib"
     model_file = model_files.get(model_name)
     if model_file is None:
@@ -406,7 +416,11 @@ def load_text(language, model_name):
     paths = [MODELS / vectorizer_name, MODELS / model_file]
     if not all(p.is_file() for p in paths):
         return None
-    return joblib.load(paths[0]), joblib.load(paths[1])
+    vectorizer = joblib.load(paths[0])
+    model = joblib.load(paths[1])
+    if not hasattr(model, "multi_class") and model.__class__.__name__ == "LogisticRegression":
+        model.multi_class = "auto"
+    return vectorizer, model
 
 
 @st.cache_resource(show_spinner=False)
@@ -508,12 +522,13 @@ div.stButton>button[kind="primary"] *,button[kind="primary"] * {color:var(--surf
     if section == "Numerical":
         st.header("Numerical prediction")
         models, preprocessor = load_part_a()
-        if not models or (preprocessor is None and "Stacking Ensemble" not in models):
+        pipeline_choices = {"Best Validation Pipeline", "Stacking Ensemble"}
+        if not models or (preprocessor is None and not pipeline_choices.intersection(models)):
             st.info("Numerical prediction is unavailable right now.")
         else:
             choices = list(models)
             if preprocessor is None:
-                choices = [m for m in choices if m == "Stacking Ensemble"]
+                choices = [m for m in choices if m in pipeline_choices]
             onehot = preprocessor.named_transformers_.get("cat") if preprocessor is not None else None
             cats = dict(zip(["fuel", "seller_type", "transmission", "owner", "brand"], onehot.categories_)) if onehot else {}
             with st.form("car_form"):
@@ -572,7 +587,7 @@ div.stButton>button[kind="primary"] *,button[kind="primary"] * {color:var(--surf
     else:
         st.header("Text classification")
         language = st.selectbox("Language", ["English", "Arabic"])
-        text_models = ["Logistic Regression", "Linear SVM"] if language == "English" else ["Logistic Regression"]
+        text_models = ["Logistic Regression", "Linear SVM"]
         text_model = st.selectbox("Model", text_models)
         bundle = load_text(language, text_model)
         if bundle is None:

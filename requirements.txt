@@ -4,7 +4,8 @@ pandas
 scipy
 
 # Machine Learning & Metrics
-scikit-learn
+# Serialized model artifacts were trained with scikit-learn 1.8.0.
+scikit-learn==1.8.0
 joblib
 
 # Image Processing (Part B)

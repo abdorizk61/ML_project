@@ -1,0 +1,19 @@
+{
+  "model": "Arabic LinearSVC",
+  "dataset": "data/sanad-news-data.csv",
+  "selected_C": 1.0,
+  "vocabulary_size": 5000,
+  "vectorizer_artifact": "arabic_tfidf_vectorizer.joblib",
+  "pipeline_artifact": "arabic_svm_pipeline.joblib",
+  "class_order": [
+    "Culture",
+    "Finance",
+    "Medical",
+    "Politics",
+    "Religion",
+    "Sports",
+    "Tech"
+  ],
+  "tuning_metric": "validation macro-F1",
+  "tuning_test_usage": false
+}
