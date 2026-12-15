@@ -1,0 +1,32 @@
+{
+  "dataset": "data/sanad-news-data.csv",
+  "test_rows": 3150,
+  "classes": [
+    "Culture",
+    "Finance",
+    "Medical",
+    "Politics",
+    "Religion",
+    "Sports",
+    "Tech"
+  ],
+  "models": [
+    {
+      "Model": "Arabic Logistic Regression",
+      "Accuracy": 0.973015873015873,
+      "Macro Precision": 0.9730750623699685,
+      "Macro Recall": 0.973015873015873,
+      "Macro F1": 0.9729835015903354,
+      "Weighted F1": 0.9729835015903355
+    },
+    {
+      "Model": "Arabic LinearSVC",
+      "Accuracy": 0.9777777777777777,
+      "Macro Precision": 0.9778395864376712,
+      "Macro Recall": 0.9777777777777779,
+      "Macro F1": 0.977769165840197,
+      "Weighted F1": 0.9777691658401971
+    }
+  ],
+  "best_model_by_macro_f1": "Arabic LinearSVC"
+}

@@ -1,0 +1,152 @@
+{
+  "model": "Arabic Logistic Regression",
+  "test_rows": 3150,
+  "vocabulary_size": 5000,
+  "classes": [
+    "Culture",
+    "Finance",
+    "Medical",
+    "Politics",
+    "Religion",
+    "Sports",
+    "Tech"
+  ],
+  "accuracy": 0.973015873015873,
+  "macro_precision": 0.9730750623699685,
+  "macro_recall": 0.973015873015873,
+  "macro_f1": 0.9729835015903354,
+  "weighted_precision": 0.9730750623699685,
+  "weighted_recall": 0.973015873015873,
+  "weighted_f1": 0.9729835015903355,
+  "per_class": {
+    "Culture": {
+      "precision": 0.9602649006622517,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9634551495016611,
+      "support": 450.0
+    },
+    "Finance": {
+      "precision": 0.9910714285714286,
+      "recall": 0.9866666666666667,
+      "f1-score": 0.9888641425389755,
+      "support": 450.0
+    },
+    "Medical": {
+      "precision": 0.9753914988814317,
+      "recall": 0.9688888888888889,
+      "f1-score": 0.9721293199554069,
+      "support": 450.0
+    },
+    "Politics": {
+      "precision": 0.9632034632034632,
+      "recall": 0.9888888888888889,
+      "f1-score": 0.9758771929824561,
+      "support": 450.0
+    },
+    "Religion": {
+      "precision": 0.9633867276887872,
+      "recall": 0.9355555555555556,
+      "f1-score": 0.9492671927846674,
+      "support": 450.0
+    },
+    "Sports": {
+      "precision": 0.9977678571428571,
+      "recall": 0.9933333333333333,
+      "f1-score": 0.9955456570155902,
+      "support": 450.0
+    },
+    "Tech": {
+      "precision": 0.9604395604395605,
+      "recall": 0.9711111111111111,
+      "f1-score": 0.9657458563535911,
+      "support": 450.0
+    },
+    "accuracy": 0.973015873015873,
+    "macro avg": {
+      "precision": 0.9730750623699685,
+      "recall": 0.973015873015873,
+      "f1-score": 0.9729835015903354,
+      "support": 3150.0
+    },
+    "weighted avg": {
+      "precision": 0.9730750623699685,
+      "recall": 0.973015873015873,
+      "f1-score": 0.9729835015903355,
+      "support": 3150.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      435,
+      0,
+      0,
+      2,
+      13,
+      0,
+      0
+    ],
+    [
+      0,
+      444,
+      2,
+      1,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      436,
+      1,
+      2,
+      0,
+      11
+    ],
+    [
+      3,
+      0,
+      1,
+      445,
+      0,
+      1,
+      0
+    ],
+    [
+      13,
+      1,
+      2,
+      9,
+      421,
+      0,
+      4
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      1,
+      447,
+      0
+    ],
+    [
+      2,
+      3,
+      6,
+      2,
+      0,
+      0,
+      437
+    ]
+  ],
+  "class_order": [
+    "Culture",
+    "Finance",
+    "Medical",
+    "Politics",
+    "Religion",
+    "Sports",
+    "Tech"
+  ]
+}

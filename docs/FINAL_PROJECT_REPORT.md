@@ -1,3 +1,5 @@
+> **Updated Part A Comparison:** `part_a_numerical/04_model_comparison.ipynb` now provides the unified validation-selected comparison across all 11+ Part A candidates (Linear raw/log1p, Ridge, NumPy GD, KNN, Decision Tree, Random Forest, Gradient Boosting, Voting, and Stacking) on the same 2,288 / 573 / 716 split, selecting **Linear Regression (`log1p` target)** (Val MAE `142,419.45`, Test MAE `144,221.02`, RMSE `304,581.55`, R² `0.7120`). See [`submission/ML_Project_Final_Report.md`](../submission/ML_Project_Final_Report.md) and [`models/part_a_model_comparison_test.csv`](../models/part_a_model_comparison_test.csv).
+
 # ML Project — Final Project Report
 
 ## Requirements status
@@ -125,7 +127,7 @@ Confusion matrix (rows=true, columns=predicted; order: business, entertainment, 
 [[73, 0, 1, 0, 1], [0, 54, 1, 0, 0], [1, 2, 56, 0, 0], [0, 0, 0, 74, 0], [2, 1, 0, 0, 48]]
 ```
 
-Arabic Logistic Regression remains an additional model and uses Arabic language preprocessing and train-only TF-IDF.
+Arabic Logistic Regression and Arabic LinearSVC both use Arabic-specific preprocessing and a train-fitted 5,000-term TF-IDF vectorizer on the 21,000-article SANAD dataset (14,700 train / 3,150 validation / 3,150 test). Validation macro-F1 selected `C=1` for Logistic Regression and `C=1.0` for LinearSVC.
 
 ### Arabic Logistic Regression
 | Class | Precision | Recall | F1 | Support |
@@ -144,6 +146,18 @@ Confusion matrix (rows=true, columns=predicted; order: Culture, Finance, Medical
 [[435, 0, 0, 2, 13, 0, 0], [0, 444, 2, 1, 0, 0, 3], [0, 0, 436, 1, 2, 0, 11], [3, 0, 1, 445, 0, 1, 0], [13, 1, 2, 9, 421, 0, 4], [0, 0, 0, 2, 1, 447, 0], [2, 3, 6, 2, 0, 0, 437]]
 ```
 
+### Arabic LinearSVC
+| Metric | Value |
+|---|---:|
+| Selected C (validation macro-F1) | 1.0 |
+| Test Accuracy | 0.9778 |
+| Macro Precision | 0.9778 |
+| Macro Recall | 0.9778 |
+| Macro-F1 | 0.9778 |
+| Weighted-F1 | 0.9778 |
+
+Saved artifacts: `models/arabic_svm_model.joblib`, `models/arabic_svm_pipeline.joblib`, `models/arabic_logistic_pipeline.joblib`, `models/arabic_svm_test_metrics.json`, `models/arabic_svm_metadata.json`, `models/arabic_model_comparison.json`, `models/arabic_preprocessing_config.json`.
+
 ## Streamlit inference
 
 Launch from the project root using the specified environment:
@@ -153,7 +167,7 @@ TF_PY="/mnt/Basic\x20data partition/environments/tf_env/bin/python"
 "$TF_PY" -m streamlit run app.py
 ```
 
-The app offers four numerical models, three flower models, English Logistic Regression and Linear SVM, and Arabic Logistic Regression. It loads existing artifacts; no training/tuning occurs in the app.
+The app offers five numerical model options, three flower models, English Logistic Regression and Linear SVM, and Arabic Logistic Regression and Linear SVM. It loads existing artifacts; no training/tuning occurs in the app.
 
 ## Limitations
 
